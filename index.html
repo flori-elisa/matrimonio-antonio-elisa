@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antonio &amp; Elisa — 28 Agosto 2027</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F9F6EE',
+                        card: '#FFFEFA',
+                        petrol: {
+                            DEFAULT: '#0D4C53',
+                            dark: '#083338',
+                            light: '#17666F'
+                        },
+                        bronze: '#9C5A3C',
+                        gold: '#C49A6C',
+                        charcoal: '#2C2C2C'
+                    },
+                    fontFamily: {
+                        script: ['"Pinyon Script"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Lato"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Pinyon Script, Cormorant Garamond, Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome per icone discrete -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #F9F6EE;
+            color: #2C2C2C;
+            background-image: radial-gradient(rgba(196, 154, 108, 0.08) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Sigillo in ceralacca organico SVG: ombreggiatura morbida senza clipping */
+        .wax-seal-svg {
+            display: block;
+            overflow: visible;
+            filter: drop-shadow(0 6px 12px rgba(13, 76, 83, 0.18));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .wax-seal-svg:hover {
+            transform: scale(1.04) rotate(-2deg);
+            filter: drop-shadow(0 8px 16px rgba(110, 59, 37, 0.26));
+        }
+
+        /* Layout Hero a due colonne nette su tablet e desktop (>= 768px) */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 3rem;
+            }
+        }
+
+        /* Linee decorative sottili */
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C49A6C, transparent);
+        }
+
+        /* Stile cornice fotografica polaroid elegante */
+        .polaroid-frame {
+            background-color: #FFFEFA;
+            border: 1px solid rgba(196, 154, 108, 0.45);
+            box-shadow: 0 10px 25px -8px rgba(13, 76, 83, 0.12), 0 4px 10px -4px rgba(156, 90, 60, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .polaroid-frame:hover {
+            transform: translateY(-3px) rotate(0deg) !important;
+            box-shadow: 0 16px 32px -10px rgba(13, 76, 83, 0.18);
+        }
+
+        /* Animazione fluida accordion FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-serif antialiased selection:bg-petrol selection:text-ivory">
+
+    <!-- ==================== 1. NAVBAR FISSA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold/30 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between">
+            <!-- Logo / Sigillo SVG in ceralacca con monogramma A & E -->
+            <a href="#home" class="flex items-center gap-3 group" aria-label="Antonio & Elisa Home">
+                <img src="sigillo.png"
+     alt="Sigillo A &amp; E"
+     class="w-10 h-10 object-contain wax-seal-svg shrink-0">
+                <span class="font-script text-[1.7rem] sm:text-3xl text-petrol group-hover:text-bronze transition-colors whitespace-nowrap">
+                    Antonio &amp; Elisa
+                </span>
+            </a>
+
+            <!-- Menu Desktop (Senza link Galleria) -->
+            <nav class="hidden md:flex items-center space-x-7 font-sans text-xs font-medium tracking-[0.18em] uppercase text-charcoal">
+                <a href="#home" class="hover:text-petrol transition-colors">Home</a>
+                <a href="#dove-quando" class="hover:text-petrol transition-colors">Dove &amp; Quando</a>
+                <a href="#rsvp" class="hover:text-petrol transition-colors">RSVP</a>
+                <a href="#regali" class="hover:text-petrol transition-colors">Regali</a>
+                <a href="#info-utili" class="hover:text-petrol transition-colors">Info Utili</a>
+            </nav>
+
+            <!-- Pulsante Hamburger Mobile -->
+            <button id="menu-toggle" type="button" aria-label="Apri menu" class="md:hidden p-2.5 rounded-lg text-petrol hover:bg-petrol/10 transition-colors focus:outline-none">
+                <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile a discesa -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-ivory border-b border-gold/30 shadow-lg px-6 py-6 flex flex-col space-y-4 text-center font-sans text-xs font-medium tracking-[0.18em] uppercase">
+            <a href="#home" class="mobile-link py-2 hover:text-petrol transition-colors">Home</a>
+            <a href="#dove-quando" class="mobile-link py-2 hover:text-petrol transition-colors">Dove &amp; Quando</a>
+            <a href="#rsvp" class="mobile-link py-2 hover:text-petrol transition-colors">RSVP</a>
+            <a href="#regali" class="mobile-link py-2 hover:text-petrol transition-colors">Regali</a>
+            <a href="#info-utili" class="mobile-link py-2 hover:text-petrol transition-colors">Info Utili</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (DUE COLONNE) ==================== -->
+    <section id="home" class="pt-28 pb-16 md:pt-36 md:pb-20 px-5 sm:px-8">
+        <div class="max-w-[1100px] mx-auto">
+            <div class="bg-card border border-gold/40 rounded-3xl p-8 sm:p-12 md:p-14 shadow-sm relative overflow-hidden">
+                <!-- Cornice interna sottile -->
+                <div class="pointer-events-none absolute inset-3 sm:inset-4 border border-gold/25 rounded-2xl"></div>
+
+                <div class="relative z-10 hero-grid">
+                    <!-- Colonna Sinistra: Testo allineato a sinistra su tablet/desktop -->
+                    <div class="flex flex-col items-center text-center md:items-start md:text-left">
+                        <!-- Sigillo SVG in ceralacca organico nella Hero -->
+                        <div class="mb-5">
+                            <img src="sigillo.png"
+     alt="Sigillo in ceralacca Antonio ed Elisa"
+     class="w-20 h-20 object-contain wax-seal-svg shrink-0">
+                        </div>
+
+                        <p class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.28em] text-bronze mb-4">
+                            Annunciano il loro matrimonio
+                        </p>
+
+                        <h1 class="font-script text-[2.45rem] sm:text-[3.35rem] md:text-[4.1rem] text-petrol leading-[1.15] mb-4">
+    <span class="block whitespace-nowrap">Antonio Granese</span>
+    <span class="block text-gold text-[1.65rem] sm:text-4xl my-0.5">&amp;</span>
+    <span class="block whitespace-nowrap">Elisa Flori</span>
+</h1>
+
+                        <div class="divider-line w-40 my-4 md:mx-0"></div>
+
+                        <!-- Data, ora e luogo -->
+                        <p class="font-serif text-xl sm:text-2xl text-charcoal font-medium tracking-wide mb-8">
+    28 Agosto 2027 &middot; ore 16:30<br>
+    Montella (AV)
+</p>
+
+                        <!-- Countdown essenziale: SOLO I GIORNI -->
+                        <div id="countdown" class="mb-8">
+                            <div class="bg-ivory border border-gold/40 rounded-2xl py-4 px-8 inline-flex flex-col items-center md:items-start shadow-sm">
+                                <span class="font-sans text-[10px] uppercase tracking-[0.25em] text-bronze mb-1">Mancano</span>
+                                <div class="flex items-baseline gap-2.5">
+                                    <span id="days" class="font-serif text-5xl font-semibold text-petrol leading-none">---</span>
+                                    <span id="days-label" class="font-serif text-2xl text-charcoal/85">Giorni</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pulsante primario RSVP -->
+                        <a href="#rsvp" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-petrol text-ivory font-sans text-xs sm:text-sm font-medium uppercase tracking-[0.18em] rounded-full hover:bg-petrol-dark transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            <i class="fa-regular fa-envelope text-sm"></i>
+                            <span>Conferma la tua presenza</span>
+                        </a>
+                    </div>
+
+                    <!-- Colonna Destra: Prima foto degli sposi -->
+<div class="flex justify-center md:justify-end">
+    <div class="polaroid-frame p-3 sm:p-3.5 pb-8 rounded-lg rotate-2 w-60 sm:w-64 md:w-72">
+        <img src="foto_escher.jpeg" alt="Antonio ed Elisa" class="w-full aspect-[4/5] object-cover rounded-sm">
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DOVE & QUANDO ==================== -->
+    <section id="dove-quando" class="py-16 md:py-20 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-sans text-xs uppercase tracking-[0.25em] text-bronze mb-2">I luoghi del nostro sì</p>
+                <h2 class="font-script text-[2.6rem] md:text-6xl text-petrol mb-4">Dove &amp; Quando</h2>
+                <div class="divider-line w-40 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Card Cerimonia -->
+                <article class="bg-card border border-gold/40 rounded-3xl p-7 sm:p-9 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-petrol/10 text-petrol flex items-center justify-center border border-petrol/20">
+                            <i class="fa-solid fa-church text-lg"></i>
+                        </div>
+                        <p class="font-sans text-[11px] uppercase tracking-[0.24em] text-bronze mb-2">La Cerimonia &middot; Ore 16:30</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-petrol mb-2">
+                            Convento di San Francesco<br>a Folloni
+                        </h3>
+                        <p class="font-serif text-xl text-charcoal/85 mb-6">
+                            Montella (AV)
+                        </p>
+
+                        <!-- Foto del Convento di San Francesco a Folloni -->
+                        <img src="convento.jpg" alt="Convento di San Francesco a Folloni" class="w-full aspect-[16/10] object-cover rounded-xl mb-6">
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Convento+di+San+Francesco+a+Folloni+Montella"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-6 py-3 border border-petrol text-petrol font-sans text-xs font-medium uppercase tracking-[0.16em] rounded-full hover:bg-petrol hover:text-ivory transition-colors">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Apri su Google Maps</span>
+                    </a>
+                </article>
+
+                <!-- Card Ricevimento -->
+                <article class="bg-card border border-gold/40 rounded-3xl p-7 sm:p-9 text-center shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-bronze/10 text-bronze flex items-center justify-center border border-bronze/20">
+                            <i class="fa-solid fa-champagne-glasses text-lg"></i>
+                        </div>
+                        <p class="font-sans text-[11px] uppercase tracking-[0.24em] text-bronze mb-2">Il Ricevimento</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-petrol mb-2">
+                            Complesso Monumentale<br>del Monte
+                        </h3>
+                        <p class="font-serif text-xl text-charcoal/85 mb-6">
+                            Montella (AV)
+                        </p>
+
+                        <!-- Foto del Complesso Monumentale del Monte -->
+                        <img src="complesso_monte.jpeg" alt="Complesso Monumentale del Monte" class="w-full aspect-[16/10] object-cover rounded-xl mb-6">
+                    </div>
+
+                    <div class="flex flex-col items-center gap-3">
+                        <a href="https://fondoambiente.it/luoghi/complesso-monumentale-del-monte?ldc"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-bronze hover:text-petrol transition-colors">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                            <span>Scopri la scheda FAI</span>
+                        </a>
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=Complesso+Monumentale+del+Monte+Montella"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 border border-petrol text-petrol font-sans text-xs font-medium uppercase tracking-[0.16em] rounded-full hover:bg-petrol hover:text-ivory transition-colors">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Apri su Google Maps</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+<!-- Box Musica & Intrattenimento -->
+<div class="mt-8 bg-card border border-gold/40 rounded-3xl p-6 sm:p-8 text-center shadow-sm max-w-2xl mx-auto">
+    <div class="w-11 h-11 mx-auto mb-3 rounded-full bg-petrol/10 text-petrol flex items-center justify-center border border-petrol/20">
+        <i class="fa-solid fa-music text-base"></i>
+    </div>
+    <p class="font-sans text-[11px] uppercase tracking-[0.24em] text-bronze mb-1">Musica &amp; Festa</p>
+    <h3 class="font-serif text-2xl font-semibold text-petrol mb-2">Amba Aradam &middot; Live Band</h3>
+    <p class="font-serif text-lg text-charcoal/85 mb-5">
+        A farci ballare e cantare durante il ricevimento ci penserà la band dal vivo.
+    </p>
+    <a href="https://www.instagram.com/ambaaradam.livemusic/"
+       target="_blank" rel="noopener noreferrer"
+       class="inline-flex items-center justify-center gap-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-bronze hover:text-petrol transition-colors">
+        <i class="fa-brands fa-instagram text-sm"></i>
+        <span>Seguili su Instagram</span>
+    </a>
+        </div>
+</div>
+    </section>
+
+    <!-- ==================== 4. RSVP / CONFERMA PRESENZA ==================== -->
+    <section id="rsvp" class="py-16 md:py-20 px-5 sm:px-8 bg-card/60 border-y border-gold/25">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-card border border-gold/40 rounded-3xl p-8 sm:p-12 md:p-14 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                    <!-- Testo e pulsante RSVP -->
+                    <div class="md:col-span-7 text-center md:text-left">
+                        <p class="font-sans text-xs uppercase tracking-[0.25em] text-bronze mb-2">Vi aspettiamo</p>
+                        <h2 class="font-script text-[2.6rem] md:text-6xl text-petrol mb-4">Conferma presenza</h2>
+                        <div class="divider-line w-36 mx-auto md:mx-0 mb-6"></div>
+
+                        <p class="font-serif text-2xl md:text-3xl text-charcoal mb-7">
+    È gradita conferma entro il<br>
+    <span class="font-semibold text-petrol whitespace-nowrap">1° giugno 2027</span>.
+</p>
+
+                        <!-- ISTRUZIONI PER GLI SPOSI: sostituire href con il link del Google Form -->
+                        <a id="rsvp-button" href="https://docs.google.com/forms/d/e/1FAIpQLSfSvBvqnE-YQpl0iy_mIyCh_qOO1r_X5tVoQ2VETpC0Khv3sQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-7 py-4 bg-petrol text-ivory font-sans text-xs sm:text-sm font-medium uppercase tracking-[0.16em] rounded-full hover:bg-petrol-dark transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            <i class="fa-regular fa-envelope-open text-base"></i>
+                            <span>Compila il modulo di conferma</span>
+                        </a>
+
+                        <!-- Avviso discreto se il link Google Form non è ancora stato sostituito -->
+                        <div id="rsvp-notice" class="hidden mt-5 p-4 rounded-2xl bg-ivory border border-gold/45 text-charcoal text-sm font-sans max-w-md mx-auto md:mx-0">
+                            <i class="fa-solid fa-circle-info text-bronze mr-2"></i>
+                            Il modulo di conferma sarà attivo a breve! (Sostituisci <code>#rsvp-form</code> nel codice con il link del tuo Google Form).
+                        </div>
+
+                        <p class="font-serif italic text-lg md:text-xl text-charcoal/80 mt-6">
+                            Nel modulo potrai indicarci eventuali esigenze alimentari e menù bambini.
+                        </p>
+                    </div>
+
+                    <!-- Seconda cornice fotografica segnaposto -->
+                    <div class="md:col-span-5 flex justify-center">
+                       
+                        <div class="polaroid-frame p-3 pb-7 rounded-lg -rotate-2 w-52 sm:w-56">
+    <div class="w-full aspect-square overflow-hidden rounded-sm">
+        <img src="foto_salvatore.jpeg" alt="Antonio ed Elisa" class="w-full h-full object-cover object-top">
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. LISTA NOZZE / REGALI ==================== -->
+    <section id="regali" class="py-16 md:py-20 px-5 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+                <!-- Illustrazione della casetta nella sezione Regali -->
+                <div class="md:col-span-5 order-2 md:order-1 flex justify-center">
+                    <div class="polaroid-frame p-3 pb-6 rounded-lg rotate-2 w-64 sm:w-72">
+                        <img src="nostra_casetta.jpeg" alt="La nostra casetta" class="w-full aspect-[4/3] object-cover rounded-sm">
+                    </div>
+                </div>
+
+                <!-- Testo e Box IBAN -->
+                <div class="md:col-span-7 order-1 md:order-2 text-center md:text-left">
+                    <p class="font-sans text-xs uppercase tracking-[0.25em] text-bronze mb-2">Un pensiero per noi</p>
+                    <h2 class="font-script text-[2.6rem] md:text-6xl text-petrol mb-4">Lista Nozze</h2>
+                    <div class="flex items-center justify-center md:justify-start w-full max-w-[180px] mx-auto md:mx-0 mb-7">
+                        <div class="divider-line flex-1"></div>
+                        <i class="fa-solid fa-heart text-bronze text-xs mx-3"></i>
+                        <div class="divider-line flex-1"></div>
+                    </div>
+
+                    <p class="font-serif text-xl md:text-2xl text-charcoal/85 leading-relaxed mb-8">
+                        La vostra presenza e il vostro affetto sono per noi il regalo più prezioso.
+                        Stiamo arredando pian piano la nostra casa e, per chi desiderasse farci un regalo,
+                        un contributo sarebbe il dono più gradito.
+                    </p>
+
+                    <!-- Box IBAN a scomparsa -->
+                    <div class="bg-card border border-gold/40 rounded-3xl p-6 sm:p-8 shadow-sm text-center">
+                        <button id="toggle-iban" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-ivory border border-gold text-petrol font-sans text-xs font-semibold uppercase tracking-[0.16em] rounded-full hover:bg-petrol hover:text-ivory hover:border-petrol transition-all">
+                            <i class="fa-solid fa-gift"></i>
+                            <span id="toggle-iban-text">Mostra dettagli IBAN</span>
+                        </button>
+
+                        <div id="iban-box" class="hidden mt-6 pt-6 border-t border-gold/30 text-center">
+                            <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-bronze mb-1">Intestatari</p>
+                            <p class="font-serif text-2xl font-semibold text-petrol mb-4">
+    <span class="whitespace-nowrap">Antonio Granese</span> &amp;<br>
+    <span class="whitespace-nowrap">Elisa Flori</span>
+</p>
+
+                            <p class="font-sans text-[11px] uppercase tracking-[0.22em] text-bronze mb-2">IBAN</p>
+                            <div class="bg-ivory border border-gold/40 rounded-2xl py-3.5 px-5 inline-flex flex-col sm:flex-row items-center gap-3 max-w-full">
+                                <!--
+                                    ISTRUZIONI PER GLI SPOSI — IBAN:
+                                    Sostituite l'IBAN segnaposto qui sotto con il vostro IBAN reale.
+                                -->
+                                <span id="iban-value" class="font-sans text-sm sm:text-base font-medium tracking-wider text-charcoal select-all break-all">
+                                    IT71 K053 8767 0190 0000 4441 960
+                                </span>
+                                <button id="copy-iban" type="button" class="px-4 py-2 bg-petrol text-ivory font-sans text-[11px] uppercase tracking-[0.15em] rounded-full hover:bg-petrol-dark transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy mr-1.5"></i>
+                                    <span id="copy-iban-label">Copia IBAN</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. INFORMAZIONI UTILI & FAQ ==================== -->
+    <section id="info-utili" class="py-16 md:py-20 px-5 sm:px-8 bg-card/60 border-t border-gold/25">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <p class="font-sans text-xs uppercase tracking-[0.25em] text-bronze mb-2">Per organizzare il viaggio</p>
+                <h2 class="font-script text-[2.6rem] md:text-6xl text-petrol mb-4">Informazioni Utili</h2>
+                <div class="divider-line w-40 mx-auto"></div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1: Come raggiungere Montella -->
+                <div class="faq-item bg-card border border-gold/40 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl md:text-2xl font-semibold text-petrol">
+                            Come raggiungere Montella in aereo e in treno?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-bronze text-sm shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <div class="pb-6 pt-2 border-t border-gold/20 font-serif text-lg md:text-xl text-charcoal/85 leading-relaxed space-y-3">
+                            <p>
+                                <strong class="text-petrol"><i class="fa-solid fa-plane mr-2 text-bronze text-sm"></i>In aereo:</strong>
+                                gli aeroporti di riferimento più comodi sono <strong>Napoli Capodichino</strong> (circa 1 ora e 15 min in auto) e <strong>Salerno Costa d&rsquo;Amalfi</strong> (circa 1 ora in auto).
+                            </p>
+                            <p>
+                                <strong class="text-petrol"><i class="fa-solid fa-train mr-2 text-bronze text-sm"></i>In treno:</strong>
+                                è possibile arrivare alle stazioni di <strong>Avellino</strong>, <strong>Salerno</strong> o <strong>Napoli Centrale</strong> e proseguire verso Montella con collegamenti autobus locali o auto a noleggio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2: Dove alloggiare -->
+                <div class="faq-item bg-card border border-gold/40 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl md:text-2xl font-semibold text-petrol">
+                            Dove alloggiare a Montella e dintorni?
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-bronze text-sm shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <div class="pb-6 pt-2 border-t border-gold/20 font-serif text-lg md:text-xl text-charcoal/85 leading-relaxed space-y-3">
+                            <p>
+                                Per chi viene da fuori, saremo felici di consigliarvi B&amp;B, agriturismi e hotel accoglienti a <strong>Montella</strong> e nei comuni vicini come <strong>Bagnoli Irpino</strong> e <strong>Nusco</strong>.
+                            </p>
+                            <!--
+                                ISTRUZIONI PER GLI SPOSI — ALLOGGI:
+                                Sostituite gli elementi di questo elenco con i nomi e i contatti reali delle strutture.
+                            -->
+                            <ul class="list-disc list-inside space-y-1.5 text-base md:text-lg text-charcoal/80 pl-1">
+                                <li><em>Nome B&amp;B / Agriturismo 1</em> &ndash; Montella (telefono / sito web)</li>
+                                <li><em>Nome Hotel / Struttura 2</em> &ndash; Bagnoli Irpino (telefono / sito web)</li>
+                                <li><em>Nome B&amp;B / Struttura 3</em> &ndash; Nusco (telefono / sito web)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3: Esigenze alimentari e menù bambini -->
+                <div class="faq-item bg-card border border-gold/40 rounded-2xl overflow-hidden shadow-sm">
+                    <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl md:text-2xl font-semibold text-petrol">
+                            Esigenze alimentari e menù bambini
+                        </span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-bronze text-sm shrink-0"></i>
+                    </button>
+                    <div class="faq-content px-6">
+                        <div class="pb-6 pt-2 border-t border-gold/20 font-serif text-lg md:text-xl text-charcoal/85 leading-relaxed">
+                            <p>
+                                Per eventuali esigenze alimentari e menù bambini, ti chiediamo di indicarcelo direttamente nel modulo di conferma RSVP.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-petrol-dark text-ivory py-14 px-5 sm:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Sigillo SVG in ceralacca nel Footer -->
+            <div class="mb-4 flex justify-center">
+                <img src="sigillo.png"
+     alt="Sigillo A &amp; E"
+     class="w-14 h-14 object-contain wax-seal-svg shrink-0">
+            </div>
+            <p class="font-script text-[2.1rem] md:text-5xl text-ivory mb-2">Antonio & Elisa</p>
+            <p class="font-sans text-xs uppercase tracking-[0.26em] text-gold">
+                28.08.2027 · Montella
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPT JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menu Mobile ad hamburger
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function closeMobileMenu() {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+
+            menuToggle.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    closeMobileMenu();
+                }
+            });
+
+            mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+
+            // 2. Countdown solo giorni fino al 28 Agosto 2027 ore 16:30 (ora italiana CEST = UTC+2)
+            const weddingDate = new Date('2027-08-28T16:30:00+02:00').getTime();
+            const daysEl = document.getElementById('days');
+            const daysLabelEl = document.getElementById('days-label');
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                if (distance <= 0) {
+                    daysEl.textContent = '0';
+                    daysLabelEl.textContent = 'Giorni';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                daysEl.textContent = String(days);
+                daysLabelEl.textContent = days === 1 ? 'Giorno' : 'Giorni';
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+
+            // 3. Avviso discreto se il link Google Form non è ancora stato sostituito
+            const rsvpButton = document.getElementById('rsvp-button');
+            const rsvpNotice = document.getElementById('rsvp-notice');
+            rsvpButton.addEventListener('click', (e) => {
+                if (rsvpButton.getAttribute('href') === '#rsvp-form') {
+                    e.preventDefault();
+                    rsvpNotice.classList.toggle('hidden');
+                }
+            });
+
+            // 4. Mostra / Nascondi dettagli IBAN + Copia IBAN
+            const toggleIbanBtn = document.getElementById('toggle-iban');
+            const toggleIbanText = document.getElementById('toggle-iban-text');
+            const ibanBox = document.getElementById('iban-box');
+            const copyIbanBtn = document.getElementById('copy-iban');
+            const copyIbanLabel = document.getElementById('copy-iban-label');
+            const ibanValue = document.getElementById('iban-value');
+
+            toggleIbanBtn.addEventListener('click', () => {
+                const isHidden = ibanBox.classList.contains('hidden');
+                ibanBox.classList.toggle('hidden');
+                toggleIbanText.textContent = isHidden ? 'Nascondi dettagli IBAN' : 'Mostra dettagli IBAN';
+            });
+
+            copyIbanBtn.addEventListener('click', () => {
+                const textToCopy = ibanValue.textContent.trim();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+
+                try {
+                    document.execCommand('copy');
+                    copyIbanLabel.textContent = 'Copiato!';
+                    setTimeout(() => {
+                        copyIbanLabel.textContent = 'Copia IBAN';
+                    }, 2200);
+                } catch (err) {
+                    copyIbanLabel.textContent = 'Errore';
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            // 5. Accordion FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const trigger = item.querySelector('.faq-trigger');
+                trigger.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(other => other.classList.remove('active'));
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
